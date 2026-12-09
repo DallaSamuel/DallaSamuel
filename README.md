@@ -25,7 +25,7 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 - Deploy and tear down Azure infrastructure with **Terraform**, and troubleshoot the failures along the way (quota, SKU capacity, state drift)
 - Lock down Azure environments: **NSGs**, **NAT Gateway**, **Key Vault**, and IaC scanned clean with **Checkov**
 - Reset passwords, unlock accounts, and run onboarding and offboarding in **Active Directory** (GUI and PowerShell)
-- Apply and verify **Group Policy**: password rules, screen lock, USB blocking
+- Apply **Group Policy** (screen lock, USB blocking) and know where password policy actually takes effect (domain root vs. Fine-Grained Password Policy)
 - Set up shared folders with correct **NTFS permissions**, quotas, and access auditing
 - Log, prioritize, and resolve incidents in **ServiceNow** with CVSS-to-priority mapping
 - Capture and read network traffic to explain what actually happened (**Wireshark**)
@@ -34,7 +34,7 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 
 | **31 / 0** | **5 OUs · 4 groups** | **9 in 1 apply** | **3 real IPs** | **0 vs. 2** |
 | :---: | :---: | :---: | :---: | :---: |
-| Checkov passed / failed after hardening (from 19 / 17) | Active Directory built with GPO and full account lifecycle | Azure resources provisioned in a single `terraform apply` | External attackers caught by my Splunk SSH alert | Critical CVEs: unauthenticated vs. credentialed Nessus scan |
+| Checkov passed / failed after hardening (from 19 / 17) | Active Directory built with GPO and full account lifecycle | Azure resources provisioned in a single `terraform apply` | Internet scanners caught probing SSH by my Splunk monitoring | Critical CVEs: unauthenticated vs. credentialed Nessus scan |
 
 </div>
 
@@ -72,7 +72,7 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 ### [Active Directory Environment on Azure](https://github.com/DallaSamuel/CyberJKD-Labs/tree/main/phase-03/project-02-active-directory)
 
 - Built a Windows Server 2025 domain with **5 OUs and 4 role-based security groups**
-- Group Policy: 12-character passwords, 15-minute screen lock, USB storage blocked
+- Group Policy: 15-minute screen lock and USB storage blocking; found in review that OU-linked password rules never reach domain users, and documented the Fine-Grained Password Policy fix
 - Full account lifecycle in the AD GUI and PowerShell: forced-change resets, unlocks, offboarding disables, and a **90-day inactive-account audit**
 
 **Skills:** Active Directory, Group Policy, PowerShell

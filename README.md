@@ -24,6 +24,7 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 
 - Deploy and tear down Azure infrastructure with **Terraform**, and troubleshoot the failures along the way (quota, SKU capacity, state drift)
 - Lock down Azure environments: **NSGs**, **NAT Gateway**, **Key Vault**, and IaC scanned clean with **Checkov**
+- Give people the right access and no more: **Entra ID** users and **Azure RBAC** roles scoped to a single resource
 - Reset passwords, unlock accounts, and run onboarding and offboarding in **Active Directory** (GUI and PowerShell)
 - Apply **Group Policy** (screen lock, USB blocking) and know where password policy actually takes effect (domain root vs. Fine-Grained Password Policy)
 - Set up shared folders with correct **NTFS permissions**, quotas, and access auditing
@@ -42,11 +43,27 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 
 ## Full lab portfolio
 
-**[github.com/DallaSamuel/CyberJKD-Labs](https://github.com/DallaSamuel/CyberJKD-Labs)** - 20 documented labs across cloud & IaC, Windows & identity, monitoring, networking, and offensive security. Every one is written up in the same format: objective, architecture, step-by-step evidence, a troubleshooting log, and what I'd change for production. The highlights are below.
+**[github.com/DallaSamuel/CyberJKD-Labs](https://github.com/DallaSamuel/CyberJKD-Labs)** - 25+ documented labs across cloud & IaC, Windows & identity, monitoring, networking, and offensive security. Every one is written up in the same format: objective, architecture, step-by-step evidence, a troubleshooting log, and what I'd change for production. The highlights are below.
 
 ---
 
 ## Featured: Cloud & Infrastructure as Code
+
+### [Azure RBAC with Terraform](https://github.com/DallaSamuel/CyberJKD-Labs/tree/main/phase-06/cloud-tech-techniques/cloud-system-admin-accelerator/lab-04_azure-rbac)
+
+- 3 built-in Azure roles assigned to 3 Entra ID test users with Terraform, **scoped to one VM** instead of the resource group
+- Signed in as each user to prove every allow and deny: support could start and stop the VM but **could not make itself Owner**
+- Checked the course SOP against Microsoft's role definitions and corrected 2 wrong permission claims
+
+**Skills:** Microsoft Entra ID, Azure RBAC, Terraform, Azure CLI, PowerShell, MFA
+
+### [Azure VM Hardening with Private Storage Access](https://github.com/DallaSamuel/CyberJKD-Labs/tree/main/phase-03/project-01-azure-vm-hardening)
+
+- Ubuntu 24.04 VM reachable on **1 port from 1 IP**, behind a subnet NSG, UFW and hardened SSH
+- Read-only blob access through a **private endpoint** and **managed identity**, with public access and account keys disabled
+- Used `nslookup` to catch the first storage test going over the public endpoint, then fixed the path and verified it
+
+**Skills:** NSG, Private Endpoint, Private DNS, Managed Identity, Azure RBAC, UFW, SSH hardening
 
 ### [Terraform Active Directory Domain Controller](https://github.com/DallaSamuel/CyberJKD-Labs/tree/main/phase-06/cloud-tech-techniques/cloud-system-admin-accelerator/lab-01_terraform-ad-dc)
 
@@ -62,8 +79,6 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 - AGDLP NTFS permissions on 4 shares with Access-Based Enumeration, FSRM quotas, and audit logging that **captured a denied access attempt**
 
 **Skills:** Terraform, Key Vault, NAT Gateway, Checkov, NTFS/AGDLP, FSRM, GPO, PowerShell
-
-*Next: Microsoft Entra ID with Azure RBAC, Azure Monitor and storage.*
 
 ---
 
@@ -113,8 +128,8 @@ Final-year B.Sc. Cybersecurity student · Remote on US Central hours · Every la
 
 </div>
 
-- **Windows & Identity:** Active Directory, Group Policy, NTFS/AGDLP, FSRM, PowerShell
-- **Cloud & IaC:** Azure, Terraform, Key Vault, NSG, NAT Gateway, Checkov, Azure CLI
+- **Windows & Identity:** Active Directory, Microsoft Entra ID, Azure RBAC, Group Policy, NTFS/AGDLP, FSRM, PowerShell
+- **Cloud & IaC:** Azure, Terraform, Key Vault, NSG, NAT Gateway, Private Endpoint, Managed Identity, Checkov, Azure CLI
 - **ITSM & Scripting:** ServiceNow, Python 3, Bash, Git
 - **Security & Monitoring:** Splunk, Nessus, Wireshark, Suricata, Ghidra, Hydra
 
